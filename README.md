@@ -1,5 +1,7 @@
 # Project OS einrichten
 
+**Experimentelle Beta v1.2** · Profil `GITHUB-NATIVE-PROFILE@v1.2-single-writer-preview`. Bestehende Project-OS-Installationen werden durch diese Startdatei nicht automatisch aktualisiert.
+
 Project OS hilft dir, dein Projekt zu entwickeln, Aufgaben anzulegen und Wissen zu sammeln. Du arbeitest in einem ChatGPT-Projekt. Deine Projektdateien liegen in einem privaten Repository auf GitHub, einem Online-Ordner, der die gespeicherten Änderungen festhält.
 
 ## 1. GitHub-Konto erstellen
@@ -31,12 +33,13 @@ Project OS hilft dir, dein Projekt zu entwickeln, Aufgaben anzulegen und Wissen 
 1. Öffne die öffentliche [Startdatei START-PROJECT-OS.md](START-PROJECT-OS.md) und klicke in der GitHub-Dateiansicht auf **Download raw file**, um sie herunterzuladen. Du benötigst dafür keinen Zugriff auf das private Entwicklungsrepository.
 2. Lade die Datei einmal im Projektchat hoch und schreibe „Richte Project OS für mein Projekt ein.“ Füge den Link zu deinem Repository hinzu.
 3. Beantworte die Fragen zu Projektname, Zweck und gewünschten Funktionen. Falls mehrere Branches zur Auswahl stehen, wähle den Branch für dein Projekt. Ein Branch ist eine Entwicklungslinie im Repository. Bei einem neuen Repository heißt die Hauptlinie meist `main`.
+4. Wähle bei Bedarf **Document Converter und Document Reviewer** gemeinsam aus. Project OS installiert die beiden Anleitungen für ChatGPT nur bei ausdrücklicher Auswahl und speichert sie in deinem privaten Projekt-Repository.
 
 ## 6. Den Einrichtungsvorschlag freigeben
 
 1. Prüfe die Zusammenfassung. Sie zeigt dein Repository, den Branch, den geprüften Ausgangsstand, die gewählten Funktionen und die Orte, an denen Project OS speichern darf. Der Ausgangsstand ist durch einen Commit gekennzeichnet, also eine gespeicherte Version auf GitHub.
-2. Prüfe den vollständigen Änderungsvorschlag, auch Patch genannt. Er gilt für zwei Dateien direkt im Repository. `PROJECT-OS.md` enthält deine Projektkonfiguration und die Regeln. `PROJECT-OS-CHANGES.md` hält fest, welche Änderungen du freigegeben hast. Beide Dateien werden gemeinsam in einem Commit gespeichert.
-3. Gib genau diesen Vorschlag für das angegebene Repository, den Branch und den geprüften Ausgangscommit ausdrücklich frei. Bestätige, dass nur dieser Chat die Einrichtung speichern darf. Solange er speichert, darf weder ein zweiter Chat noch eine andere Person Änderungen in diesem Repository veröffentlichen. Das ist die Single-Writer-Regel.
+2. Prüfe den vollständigen Änderungsvorschlag, auch Patch genannt. `PROJECT-OS.md` enthält deine Projektkonfiguration und die Regeln. `PROJECT-OS-CHANGES.md` hält fest, welche Änderungen du freigegeben hast. Beide Dateien und die ausdrücklich ausgewählten Anleitungen für die Dokumentarbeit werden gemeinsam in einem Commit gespeichert.
+3. Gib genau diesen Vorschlag für das angegebene Repository, den Branch und den geprüften Ausgangscommit ausdrücklich frei. Bestätige, dass nur dieser Chat die Einrichtung speichern darf. Solange er speichert, pausieren alle anderen Schreiber für dieses Repository, einschließlich anderer Chats, Personen und Automationen. Diese Single-Writer-Regel gilt auch für spätere Speicheraufträge. Sie beruht auf Abstimmung und bietet keine technische Sperre.
 4. Warte auf die Bestätigung mit der Commit-Kennung und den aktivierten Funktionen. Der Assistent meldet Erfolg, sobald er die Speicherung durch erneutes Lesen auf GitHub geprüft hat. Hat sich der Ausgangsstand geändert, prüfe und bestätige einen neuen Vorschlag. Ist das Speicherergebnis unklar, warte auf die Prüfung des Assistenten, bevor du erneut speicherst.
 
 ## 7. Die Projektanweisung einfügen
@@ -52,3 +55,12 @@ Project OS hilft dir, dein Projekt zu entwickeln, Aufgaben anzulegen und Wissen 
 3. **Wissenssammlung (Commonplace Book)** – „Speichere die folgende eigene Notiz unter ‚Projekttreffen‘. Beim nächsten Treffen sammeln wir zuerst offene Fragen.“ Die Notiz wird in der vereinbarten Wissensablage gespeichert.
 
 Wähle ein Beispiel für eine aktivierte Funktion. Du kannst beim Einrichtungschat bleiben oder in einem neuen Chat desselben Projekts ausprobieren, ob Project OS die gespeicherten Daten wiederfindet.
+
+## 9. Optional mit Dokumenten arbeiten
+
+Wenn du beide Anleitungen bei der Einrichtung ausgewählt hast, kannst du jede Funktion einzeln beauftragen. Auf deinen ausdrücklichen Auftrag ruft der Projektchat die jeweilige Anleitung aus deinem privaten Repository ab und führt sie aus.
+
+- **Document Converter** wandelt ein Quelldokument in Markdown um und erstellt einen Konvertierungsbericht. Lade das Quelldokument im Projektchat hoch und bitte den Chat, den installierten Document Converter zu verwenden.
+- **Document Reviewer** vergleicht eine vorhandene Markdown-Konvertierung mit dem Original, korrigiert sie bei Bedarf und erstellt einen Reviewbericht. Lade das Originaldokument, die vorhandene Markdown-Konvertierung und den Konvertierungsbericht hoch und bitte den Chat, den installierten Document Reviewer zu verwenden.
+
+Die Installation und der Wechsel in einen neuen Chat starten keine Dokumentarbeit. Der Auftrag zum Konvertieren oder Prüfen ändert keine Dateien im Repository.
