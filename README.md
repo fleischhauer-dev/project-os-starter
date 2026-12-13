@@ -1,6 +1,6 @@
 # Project OS einrichten
 
-**Experimentelle Beta v1.3** · Profil `GITHUB-NATIVE-PROFILE@v1.3-single-writer-preview`. Bestehende Project-OS-Installationen behalten ihre gebundene Fassung.
+**Experimentelle Beta v1.4** · Profil `GITHUB-NATIVE-PROFILE@v1.4-single-writer-preview`. Bestehende Project-OS-Installationen behalten ihre gebundene Fassung.
 
 Die Startdatei enthält den POS-Core für Projektentwicklung, Aufgaben und Wissenssammlung. Optionale Funktionen lädt der Assistent gesondert. Du arbeitest in einem ChatGPT-Projekt. Deine Projektdateien liegen in einem privaten Repository auf GitHub, einem Online-Ordner, der die gespeicherten Änderungen festhält.
 
@@ -33,11 +33,12 @@ Die Startdatei enthält den POS-Core für Projektentwicklung, Aufgaben und Wisse
 1. Öffne die öffentliche [Startdatei START-PROJECT-OS.md](START-PROJECT-OS.md) und klicke in der GitHub-Dateiansicht auf **Download raw file**, um sie herunterzuladen. Du benötigst dafür keinen Zugriff auf das private Entwicklungsrepository.
 2. Lade die Datei einmal im Projektchat hoch und schreibe „Richte Project OS für mein Projekt ein.“ Füge den Link zu deinem Repository hinzu.
 3. Beantworte die Fragen zu Projektname, Zweck und gewünschten Funktionen. Falls mehrere Branches zur Auswahl stehen, wähle den Branch für dein Projekt. Ein Branch ist eine Entwicklungslinie im Repository. Bei einem neuen Repository heißt die Hauptlinie meist `main`.
-4. Wähle bei Bedarf **Document Converter und Document Reviewer** gemeinsam aus. Bei ausdrücklicher Auswahl ruft der Assistent beide Anleitungen zusätzlich vom öffentlichen GitHub-Starter ab. Die Startdatei legt fest, aus welchem Commit die Dateien kommen. Der Assistent prüft Größe und SHA-256-Prüfsumme und speichert die Dateien in deinem privaten Projekt-Repository. Du kannst den verwendeten Commit und die Prüfsummen im Einrichtungsbeleg nachlesen. Wenn der Abruf oder die Prüfung scheitert, kannst du ausdrücklich mit der Core-Einrichtung fortfahren.
+4. Wähle **Kontrollmodus** oder **Vertrauensmodus**. Im Kontrollmodus prüfst und genehmigst du den konkreten Patch für Änderungen aus der freien Projektentwicklung. Im Vertrauensmodus genügt dafür deine eindeutige Beauftragung oder Annahme. Project OS prüft, speichert und verifiziert die Änderung. Ohne Wahl gilt der Kontrollmodus. Eindeutige Direktaufträge etwa zum Anlegen einer Aufgabe funktionieren in beiden Modi.
+5. Wähle bei Bedarf **Document Converter und Document Reviewer** gemeinsam aus. Bei ausdrücklicher Auswahl ruft der Assistent beide Anleitungen zusätzlich vom öffentlichen GitHub-Starter ab. Die Startdatei legt fest, aus welchem Commit die Dateien kommen. Der Assistent prüft Größe und SHA-256-Prüfsumme und speichert die Dateien in deinem privaten Projekt-Repository. Du kannst den verwendeten Commit und die Prüfsummen im Einrichtungsbeleg nachlesen. Wenn der Abruf oder die Prüfung scheitert, kannst du ausdrücklich mit der Core-Einrichtung fortfahren.
 
 ## 6. Den Einrichtungsvorschlag freigeben
 
-1. Prüfe die Zusammenfassung. Sie zeigt dein Repository, den Branch, den geprüften Ausgangsstand, die gewählten Funktionen und die Orte, an denen Project OS speichern darf. Der Ausgangsstand ist durch einen Commit gekennzeichnet, also eine gespeicherte Version auf GitHub.
+1. Prüfe die Zusammenfassung. Sie zeigt dein Repository, den Branch, den geprüften Ausgangsstand, die gewählte Betriebsart, die Funktionen und die Orte, an denen Project OS speichern darf. Der Ausgangsstand ist durch einen Commit gekennzeichnet, also eine gespeicherte Version auf GitHub.
 2. Prüfe den vollständigen Änderungsvorschlag, auch Patch genannt. `PROJECT-OS.md` enthält deine Projektkonfiguration und die Regeln. `PROJECT-OS-CHANGES.md` hält fest, welche Änderungen du freigegeben hast. Die beiden Root-Dateien und neu anzulegenden ausgewählten Anleitungen werden gemeinsam in einem Commit gespeichert. Vorhandene identische Anleitungen bleiben erhalten. Bei einer abweichenden Datei hält die gewählte Einrichtung an.
 3. Gib genau diesen Vorschlag für das angegebene Repository, den Branch und den geprüften Ausgangscommit ausdrücklich frei. Bestätige, dass nur dieser Chat die Einrichtung speichern darf. Solange er speichert, pausieren alle anderen Schreiber für dieses Repository, einschließlich anderer Chats, Personen und Automationen. Diese Single-Writer-Regel gilt auch für spätere Speicheraufträge. Sie beruht auf Abstimmung und bietet keine technische Sperre.
 4. Warte auf die Bestätigung mit der Commit-Kennung und den aktivierten Funktionen. Der Assistent meldet Erfolg, sobald er die Speicherung durch erneutes Lesen auf GitHub geprüft hat. Hat sich der Ausgangsstand geändert, prüfe und bestätige einen neuen Vorschlag. Ist das Speicherergebnis unklar, warte auf die Prüfung des Assistenten, bevor du erneut speicherst.
@@ -50,13 +51,19 @@ Die Startdatei enthält den POS-Core für Projektentwicklung, Aufgaben und Wisse
 
 ## 8. Eine Funktion ausprobieren
 
-1. **Projektentwicklung** – „Schlage eine kurze Projektbeschreibung für meine README vor und zeige mir den Patch.“ Wenn die README zum vereinbarten Schreibbereich gehört und der Vorschlag passt, gib genau diesen Patch zum Speichern frei.
+1. **Projektentwicklung** – Bitte in beiden Modi um eine kurze Projektbeschreibung für deine README. Wenn die README zum vereinbarten Schreibbereich gehört und der konkrete Vorschlag passt, geh je nach Modus so vor.
+   - **Kontrollmodus (`CONTROL`).** Sage „Die Beschreibung passt. Zeige mir den Diff.“ Prüfe den konkreten Diff und gib ihn ausdrücklich frei. „Speichere genau diesen Diff.“ Project OS speichert die Änderung und bestätigt den geprüften Commit.
+   - **Vertrauensmodus (`TRUST`).** Sage „Ich nehme diese Projektbeschreibung an.“ Project OS prüft den Patch, speichert die Änderung und bestätigt den geprüften Commit. Deine eindeutige Annahme genügt.
 2. **Aufgabenpilot** – „Lege die Aufgabe ‚Ideen für das erste Projekttreffen sammeln‘ an.“ Die Aufgabe wird im Repository erfasst.
 3. **Wissenssammlung (Commonplace Book)** – „Speichere die folgende eigene Notiz unter ‚Projekttreffen‘. Beim nächsten Treffen sammeln wir zuerst offene Fragen.“ Die Notiz wird in der vereinbarten Wissensablage gespeichert.
 
 Wähle ein Beispiel für eine aktivierte Funktion. Du kannst beim Einrichtungschat bleiben oder in einem neuen Chat desselben Projekts ausprobieren, ob Project OS die gespeicherten Daten wiederfindet.
 
-## 9. Optional mit Dokumenten arbeiten
+## 9. Betriebsart wechseln
+
+Schreibe als Projektinhaber „Aktiviere den Vertrauensmodus“ oder „Wechsle in den Kontrollmodus“. Project OS prüft den aktuellen Stand, speichert den Wechsel zusammen mit einem Beleg und bestätigt ihn nach erneuter Prüfung auf GitHub. Neue Chats prüfen den gespeicherten Wert anhand seines Belegs. Wenn du einen offenen Vorschlag im Vertrauensmodus speichern möchtest, beauftrage ihn nach dem Wechsel erneut ausdrücklich. Die Projektanweisungen brauchst du dafür nicht erneut einzufügen.
+
+## 10. Optional mit Dokumenten arbeiten
 
 Wenn du beide Anleitungen bei der Einrichtung ausgewählt hast, kannst du jede Funktion einzeln beauftragen. Auf deinen ausdrücklichen Auftrag ruft der Projektchat die jeweilige Anleitung aus deinem privaten Repository ab und führt sie aus.
 
